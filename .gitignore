@@ -2,3 +2,5 @@ target/
 *.db
 *.db-*
 sqlite-jdbc.jar
+client/node_modules/
+client/dist/

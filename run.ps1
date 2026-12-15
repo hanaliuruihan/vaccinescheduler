@@ -9,9 +9,10 @@ try {
     }
     $jdk = Get-ChildItem "$env:ProgramFiles\Java\latest\jdk-*" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
     $bin = if ($jdk) { "$($jdk.FullName)\bin\" } else { '' }
-    & "${bin}javac.exe" -d target/classes *.java
+    $src = "server/src/main/java/scheduler"
+    & "${bin}javac.exe" -d target/classes "$src/Scheduler.java" "$src/model/*.java" "$src/db/*.java" "$src/service/*.java" "$src/util/*.java"
     if ($LASTEXITCODE) { throw 'Compilation failed' }
-    $options = @('--enable-native-access=ALL-UNNAMED', '-cp', 'target/classes;sqlite-jdbc.jar', 'scheduler.Scheduler')
+    $options = @('--enable-native-access=ALL-UNNAMED', '-cp', 'target/classes;server/src/main/resources;sqlite-jdbc.jar', 'scheduler.Scheduler')
     if ($MyInvocation.ExpectingInput) {
         $input | & "${bin}java.exe" @options
     } else {

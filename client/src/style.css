@@ -1,0 +1,46 @@
+* { box-sizing:border-box }
+body { background:#f6f8f5; color:#173f39; font:16px/1.5 "Segoe UI",sans-serif }
+header { background:white; border-bottom:1px solid #dde6df }
+header .row { max-width:1100px; padding:18px 24px; margin:auto; font-size:19px }
+b { display:inline-grid; place-content:center; width:35px; height:35px; border-radius:11px; background:#126655; color:white; font: bold 29px Arial; vertical-align:middle; margin-right:6px }
+.row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+main { width:min(94%,1000px); margin:44px auto; overflow-wrap:anywhere }
+.grid, .login { display:grid; grid-template-columns:1fr 1fr }
+.login, .dashboard section { background:white; border:1px solid #dae4dc; border-radius:22px; box-shadow:0 10px 40px #164d4609 }
+.login { max-width:890px; overflow:hidden; margin:clamp(30px,9vh,110px) auto }
+.login>* { padding:clamp(24px,4vw,54px); align-content:center }
+.intro { background:#d8ece1 }
+svg { display:block; width:82%; margin:0 auto 28px }
+h1,h2,p { margin:0 0 14px }
+h1 { font-size:clamp(26px,3vw,36px); line-height:1.18; letter-spacing:-1px }
+h2 { font-size:22px; letter-spacing:-.5px }
+.login h2 { font-size:30px; margin:0 }
+p,small { color:#47645e }
+form { display:grid; gap:18px; margin:0 }
+section form:not(:first-of-type),.item+form { margin-top:22px }
+label { font-size:14px; font-weight:600; display:grid; gap:6px }
+input,select,button { min-width:0; border-radius:10px; border:1px solid #bbcfc6; font:normal 16px "Segoe UI",sans-serif; padding:12px; background:white; color:inherit }
+button { font-weight:600; background:#126655; color:white; border:none; cursor:pointer }
+button:hover { background:#0b5142 }
+button:disabled { opacity:.6; cursor:wait }
+:focus-visible { outline:3px solid #cb7d46; outline-offset:2px }
+.switch { display:flex; padding:4px; background:#edf2ef; border-radius:12px }
+.switch button { flex:1; padding:9px; font-size:15px; text-transform:capitalize; background:transparent; color:#52655e }
+.switch [aria-pressed=true] { background:white; color:#126655; box-shadow:0 1px 5px #123c3226 }
+.link,.link:hover { background:none; color:#126655; font-size:15px; padding:4px }
+.link:hover { text-decoration:underline }
+.grid { gap:20px }
+.dashboard section { padding:26px; margin-bottom:20px; overflow:auto }
+.dashboard small { display:block; text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:bold; margin-bottom:10px }
+table { width:100%; text-align:left; border-collapse:collapse }
+.item,td,th { padding:12px 6px; border-bottom:1px solid #e2ebe5 }
+th { background:#eef5f1 }
+[role=alert] { color:#943b23 }
+[role=status] { background:#d8ece1; padding:12px; border-radius:10px }
+@media(max-width:700px) {
+  .grid,.login { grid-template-columns:1fr }
+  .grid { gap:0 }
+  .intro { display:none }
+  .dashboard section { padding:18px }
+  header .row { padding:14px; font-size:16px }
+}
