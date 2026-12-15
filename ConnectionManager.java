@@ -1,32 +1,37 @@
 package scheduler.db;
 
+// allows java to read execute create.sql automatically
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Statement;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionManager {
 
-    private final String driverName = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-    private final String connectionUrl = "jdbc:sqlserver://" + System.getenv("Server") +
-            ".database.windows.net:1433;database=" + System.getenv("DBName");
-    private final String userName = System.getenv("UserID");
-    private final String userPass = System.getenv("Password");
-
+    //replaced azure connection settings, stores database locally
+    private final String connectionUrl = "jdbc:sqlite:vaccinescheduler.db" +
+            "?foreign_keys=on&date_class=TEXT&date_string_format=yyyy-MM-dd";
+    private static boolean initialized;
     private Connection con = null;
-
-    public ConnectionManager() {
-        try {
-            Class.forName(driverName);
-        } catch (ClassNotFoundException e) {
-            System.out.println(e.toString());
-        }
-    }
 
     public Connection createConnection() {
         try {
-            con = DriverManager.getConnection(connectionUrl, userName, userPass);
-        } catch (SQLException e) {
-            e.printStackTrace();
+            con = DriverManager.getConnection(connectionUrl);
+            //auto table initialization
+            if (!initialized) {
+                try (Statement statement = con.createStatement()) {
+                    for (String sql : Files.readString(Path.of("create.sql")).split(";")) {
+                        if (!sql.isBlank()) statement.executeUpdate(sql);
+                    }
+                }
+                initialized = true;
+            }
+        } catch (SQLException | IOException e) {
+            throw new IllegalStateException("Could not open the scheduler database", e);
         }
         return con;
     }

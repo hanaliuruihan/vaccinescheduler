@@ -1,30 +1,31 @@
-CREATE TABLE Caregivers (
+-- added if not exists to each table decleration to initialize the database when it starts without throwing an error if the tables already exist
+CREATE TABLE IF NOT EXISTS Caregivers (
     Username varchar(255),
     Salt BINARY(16),
     Hash BINARY(16),
     PRIMARY KEY (Username)
 );
 
-CREATE TABLE Patients (
+CREATE TABLE IF NOT EXISTS Patients (
     Username varchar(255),
     Salt BINARY(16),
     Hash BINARY(16),
     PRIMARY KEY (Username)
 );
 
-CREATE TABLE Availabilities (
+CREATE TABLE IF NOT EXISTS Availabilities (
     Time date,
     Username varchar(255) REFERENCES Caregivers,
     PRIMARY KEY (Time, Username)
 );
 
-CREATE TABLE Vaccines (
+CREATE TABLE IF NOT EXISTS Vaccines (
     Name varchar(255),
     Doses int,
     PRIMARY KEY (Name)
 );
 
-CREATE TABLE Appointment (
+CREATE TABLE IF NOT EXISTS Appointment (
     PName varchar(255),
     CName varchar(255),
     VName varchar(255),

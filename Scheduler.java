@@ -329,9 +329,9 @@ public class Scheduler {
             ConnectionManager cm = new ConnectionManager();
             Connection con = cm.createConnection();
 
-            String getAvailableCaregiver =  "SELECT TOP 1 Username FROM Availabilities " +
+            String getAvailableCaregiver =  "SELECT Username FROM Availabilities " +
                     "WHERE Time = ? " +
-                    "ORDER BY Username";
+                    "ORDER BY Username LIMIT 1";
 
             String getVaccineDoses = "SELECT Doses FROM Vaccines WHERE Name = ?";
             String reserveAppointment = "INSERT INTO Appointment (PName, CName, VName, Time, ApptID) VALUES (?, ?, ?, ?, ?)";
@@ -546,7 +546,7 @@ public class Scheduler {
     }
 
     private static boolean isStrongPassword(String password) {
-        if (password.length()<8) {
+        if (password == null|| password.length()<8) {
             return false;
         }
 
@@ -554,7 +554,7 @@ public class Scheduler {
             return false;
         }
 
-        if (!password.matches(".*[a-zA-Z].*\\d.*")) {
+        if (!password.matches(".*\\d.*")) {
             return false;
         }
 
